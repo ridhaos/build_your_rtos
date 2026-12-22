@@ -76,4 +76,50 @@ Topics:
 - Initial task stack construction.
 - First context switch.
 
-Source code: [`ridhaos-part2/`](ridhaos-part
+Source code: [`ridhaos-part2/`](ridhaos-part2)
+
+### Part 3: Mission Control Takes Over: Meet PendSV
+
+Building a modular RTOS kernel with deferred context switching.
+
+Topics:
+- PendSV exception and exception priorities.
+- Separation of SysTick and context switching.
+- Saving and restoring processor context (R4–R11).
+- First task launch and exception return.
+- Round-robin scheduler and modular kernel architecture.
+- UART debugging and QEMU validation.
+
+Source code: [`ridhaos-part3/`](ridhaos-part3/)
+
+
+### Part 4: Learning to Wait: Not Every Astronaut Is Always Moving
+
+Introducing scheduler-aware delays and task lifecycle management.
+
+Topics:
+- Task states: READY and DELAYED.
+- Blocking delays and voluntary yielding.
+- Tick-based wake-up mechanism.
+- Periodic task execution.
+- Idle task and low-power waiting (WFI).
+- Critical sections and interrupt masking.
+- System tick counter rollover.
+
+Source code: [`ridhaos-part4/`](ridhaos-part4/)
+
+
+### Part 5: Working Together in Space: Mutexes and Semaphores
+
+Implementing synchronization and safe resource sharing between tasks.
+
+Topics:
+- Race conditions and mutual exclusion.
+- Mutex ownership, locking and unlocking.
+- Binary and counting semaphores.
+- Task blocking and FIFO wait queues.
+- Direct ownership transfer and semaphore grants.
+- Producer-consumer synchronization.
+- QEMU validation of concurrent task behavior.
+
+Source code: [`ridhaos-part5/`](ridhaos-part5/)

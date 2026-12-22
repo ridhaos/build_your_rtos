@@ -1,0 +1,422 @@
+
+Discarded input sections
+
+ .group         0x00000000        0xc build/kernel/os.o
+ .group         0x00000000        0xc build/kernel/os.o
+ .group         0x00000000        0xc build/kernel/os.o
+ .text          0x00000000        0x0 build/kernel/os.o
+ .data          0x00000000        0x0 build/kernel/os.o
+ .bss           0x00000000        0x0 build/kernel/os.o
+ .group         0x00000000        0xc build/kernel/scheduler.o
+ .group         0x00000000        0xc build/kernel/scheduler.o
+ .group         0x00000000        0xc build/kernel/scheduler.o
+ .group         0x00000000        0xc build/kernel/scheduler.o
+ .text          0x00000000        0x0 build/kernel/scheduler.o
+ .data          0x00000000        0x0 build/kernel/scheduler.o
+ .bss           0x00000000        0x0 build/kernel/scheduler.o
+ .debug_macro   0x00000000      0xac0 build/kernel/scheduler.o
+ .debug_macro   0x00000000      0x34e build/kernel/scheduler.o
+ .debug_macro   0x00000000       0x34 build/kernel/scheduler.o
+ .group         0x00000000        0xc build/kernel/task.o
+ .group         0x00000000        0xc build/kernel/task.o
+ .group         0x00000000        0xc build/kernel/task.o
+ .group         0x00000000        0xc build/kernel/task.o
+ .text          0x00000000        0x0 build/kernel/task.o
+ .data          0x00000000        0x0 build/kernel/task.o
+ .bss           0x00000000        0x0 build/kernel/task.o
+ .debug_macro   0x00000000      0xac0 build/kernel/task.o
+ .debug_macro   0x00000000      0x34e build/kernel/task.o
+ .debug_macro   0x00000000      0x190 build/kernel/task.o
+ .debug_macro   0x00000000       0x34 build/kernel/task.o
+ .group         0x00000000        0xc build/arch/cortex_m/systick.o
+ .group         0x00000000        0xc build/arch/cortex_m/systick.o
+ .group         0x00000000        0xc build/arch/cortex_m/systick.o
+ .text          0x00000000        0x0 build/arch/cortex_m/systick.o
+ .data          0x00000000        0x0 build/arch/cortex_m/systick.o
+ .bss           0x00000000        0x0 build/arch/cortex_m/systick.o
+ .debug_macro   0x00000000      0xac0 build/arch/cortex_m/systick.o
+ .debug_macro   0x00000000      0x34e build/arch/cortex_m/systick.o
+ .debug_macro   0x00000000       0x34 build/arch/cortex_m/systick.o
+ .group         0x00000000        0xc build/arch/cortex_m/critical.o
+ .group         0x00000000        0xc build/arch/cortex_m/critical.o
+ .text          0x00000000        0x0 build/arch/cortex_m/critical.o
+ .data          0x00000000        0x0 build/arch/cortex_m/critical.o
+ .bss           0x00000000        0x0 build/arch/cortex_m/critical.o
+ .debug_macro   0x00000000      0xac0 build/arch/cortex_m/critical.o
+ .debug_macro   0x00000000      0x34e build/arch/cortex_m/critical.o
+ .group         0x00000000        0xc build/arch/cortex_m/uart.o
+ .group         0x00000000        0xc build/arch/cortex_m/uart.o
+ .group         0x00000000        0xc build/arch/cortex_m/uart.o
+ .group         0x00000000        0xc build/arch/cortex_m/uart.o
+ .text          0x00000000        0x0 build/arch/cortex_m/uart.o
+ .data          0x00000000        0x0 build/arch/cortex_m/uart.o
+ .bss           0x00000000        0x0 build/arch/cortex_m/uart.o
+ .debug_macro   0x00000000      0xac0 build/arch/cortex_m/uart.o
+ .debug_macro   0x00000000      0x34e build/arch/cortex_m/uart.o
+ .debug_macro   0x00000000       0x34 build/arch/cortex_m/uart.o
+ .group         0x00000000        0xc build/app/main.o
+ .group         0x00000000        0xc build/app/main.o
+ .group         0x00000000        0xc build/app/main.o
+ .text          0x00000000        0x0 build/app/main.o
+ .data          0x00000000        0x0 build/app/main.o
+ .bss           0x00000000        0x0 build/app/main.o
+ .debug_macro   0x00000000      0xac0 build/app/main.o
+ .debug_macro   0x00000000      0x34e build/app/main.o
+ .debug_macro   0x00000000       0x34 build/app/main.o
+ .text          0x00000000        0x0 build/startup.o
+ .data          0x00000000        0x0 build/startup.o
+ .bss           0x00000000        0x0 build/startup.o
+ .data          0x00000000        0x0 build/arch/cortex_m/context.o
+ .bss           0x00000000        0x0 build/arch/cortex_m/context.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x00000000         0x00400000         xr
+RAM              0x20000000         0x00400000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/kernel/os.o
+LOAD build/kernel/scheduler.o
+LOAD build/kernel/task.o
+LOAD build/arch/cortex_m/systick.o
+LOAD build/arch/cortex_m/critical.o
+LOAD build/arch/cortex_m/uart.o
+LOAD build/app/main.o
+LOAD build/startup.o
+LOAD build/arch/cortex_m/context.o
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a
+                0x20400000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x00000000       0x40
+                0x00000000                        . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x00000000       0x40 build/startup.o
+
+.text           0x00000040      0x90c
+                0x00000040                        . = ALIGN (0x4)
+ *(.text*)
+ .text.os_init  0x00000040       0x54 build/kernel/os.o
+                0x00000040                os_init
+ .text.os_start
+                0x00000094       0x3c build/kernel/os.o
+                0x00000094                os_start
+ .text.os_yield
+                0x000000d0       0x18 build/kernel/os.o
+                0x000000d0                os_yield
+ .text.os_delay
+                0x000000e8       0x4c build/kernel/os.o
+                0x000000e8                os_delay
+ .text.scheduler_init
+                0x00000134       0x1c build/kernel/scheduler.o
+                0x00000134                scheduler_init
+ .text.scheduler_on_tick
+                0x00000150       0x74 build/kernel/scheduler.o
+                0x00000150                scheduler_on_tick
+ .text.scheduler_select_next
+                0x000001c4       0x50 build/kernel/scheduler.o
+                0x000001c4                scheduler_select_next
+ .text.task_add
+                0x00000214       0xb8 build/kernel/task.o
+ .text.os_task_exit
+                0x000002cc       0x10 build/kernel/task.o
+                0x000002cc                os_task_exit
+ .text.idle_entry
+                0x000002dc        0x8 build/kernel/task.o
+ .text.task_system_init
+                0x000002e4       0x1c build/kernel/task.o
+                0x000002e4                task_system_init
+ .text.os_task_create
+                0x00000300       0x2c build/kernel/task.o
+                0x00000300                os_task_create
+ .text.task_create_idle
+                0x0000032c       0x40 build/kernel/task.o
+                0x0000032c                task_create_idle
+ .text.systick_init
+                0x0000036c       0x22 build/arch/cortex_m/systick.o
+                0x0000036c                systick_init
+ .text.systick_start
+                0x0000038e        0xa build/arch/cortex_m/systick.o
+                0x0000038e                systick_start
+ .text.SysTick_Handler
+                0x00000398       0x16 build/arch/cortex_m/systick.o
+                0x00000398                SysTick_Handler
+ .text.arch_irq_save
+                0x000003ae        0x8 build/arch/cortex_m/critical.o
+                0x000003ae                arch_irq_save
+ .text.arch_irq_restore
+                0x000003b6        0xa build/arch/cortex_m/critical.o
+                0x000003b6                arch_irq_restore
+ .text.arch_request_switch
+                0x000003c0       0x16 build/arch/cortex_m/critical.o
+                0x000003c0                arch_request_switch
+ .text.arch_idle_wait
+                0x000003d6        0x4 build/arch/cortex_m/critical.o
+                0x000003d6                arch_idle_wait
+ .text.arch_in_exception
+                0x000003da        0xc build/arch/cortex_m/critical.o
+                0x000003da                arch_in_exception
+ .text.uart_putc
+                0x000003e6       0x14 build/arch/cortex_m/uart.o
+ .text.print_unsigned
+                0x000003fa       0x52 build/arch/cortex_m/uart.o
+ .text.uart_init
+                0x0000044c       0x12 build/arch/cortex_m/uart.o
+                0x0000044c                uart_init
+ *fill*         0x0000045e        0x2 
+ .text.printf   0x00000460      0x194 build/arch/cortex_m/uart.o
+                0x00000460                printf
+ .text.task_b   0x000005f4       0x30 build/app/main.o
+ .text.task_a   0x00000624       0x58 build/app/main.o
+ .text.main     0x0000067c       0x30 build/app/main.o
+                0x0000067c                main
+ .text.Reset_Handler
+                0x000006ac       0x48 build/startup.o
+                0x000006ac                Reset_Handler
+ .text.Default_Handler
+                0x000006f4        0x2 build/startup.o
+ *fill*         0x000006f6        0x2 
+ .text          0x000006f8       0x58 build/arch/cortex_m/context.o
+                0x000006f8                start_kernel
+                0x0000070c                PendSV_Handler
+ *(.rodata*)
+ .rodata.os_init.str1.4
+                0x00000750      0x1fb build/kernel/os.o
+                                 0x91 (size before relaxing)
+ .rodata.os_start.str1.4
+                0x0000094b       0x75 build/kernel/os.o
+ .rodata.os_task_exit.str1.4
+                0x0000094b       0x23 build/kernel/task.o
+ .rodata.printf.str1.4
+                0x0000094b        0x7 build/arch/cortex_m/uart.o
+ .rodata.task_b.str1.4
+                0x0000094b       0x2d build/app/main.o
+ .rodata.task_a.str1.4
+                0x0000094b       0x7a build/app/main.o
+ .rodata.main.str1.4
+                0x0000094b       0x1b build/app/main.o
+                0x000009c8                        . = ALIGN (0x4)
+ *fill*         0x0000094b        0x1 
+
+.glue_7         0x0000094c        0x0
+ .glue_7        0x0000094c        0x0 linker stubs
+
+.glue_7t        0x0000094c        0x0
+ .glue_7t       0x0000094c        0x0 linker stubs
+
+.vfp11_veneer   0x0000094c        0x0
+ .vfp11_veneer  0x0000094c        0x0 linker stubs
+
+.v4_bx          0x0000094c        0x0
+ .v4_bx         0x0000094c        0x0 linker stubs
+
+.iplt           0x0000094c        0x0
+ .iplt          0x0000094c        0x0 build/kernel/os.o
+
+.rel.dyn        0x0000094c        0x0
+ .rel.iplt      0x0000094c        0x0 build/kernel/os.o
+
+.data           0x20000000        0x0 load address 0x0000094c
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _edata = .
+                0x0000094c                        _sidata = LOADADDR (.data)
+
+.igot.plt       0x20000000        0x0 load address 0x0000094c
+ .igot.plt      0x20000000        0x0 build/kernel/os.o
+
+.bss            0x20000000     0x146c load address 0x0000094c
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sbss = .
+ *(.bss*)
+ .bss.ticks_in_slice
+                0x20000000        0x4 build/kernel/scheduler.o
+ .bss.os_current_task
+                0x20000004        0x4 build/kernel/scheduler.o
+                0x20000004                os_current_task
+ .bss.os_ticks  0x20000008        0x4 build/kernel/scheduler.o
+                0x20000008                os_ticks
+ .bss.task_count
+                0x2000000c        0x4 build/kernel/task.o
+ .bss.os_task_head
+                0x20000010        0x4 build/kernel/task.o
+                0x20000010                os_task_head
+ *fill*         0x20000014        0x4 
+ .bss.task_stacks
+                0x20000018     0x1400 build/kernel/task.o
+ .bss.os_idle_task
+                0x20001418        0x4 build/kernel/task.o
+                0x20001418                os_idle_task
+ .bss.os_tasks  0x2000141c       0x50 build/kernel/task.o
+ *(COMMON)
+                0x2000146c                        . = ALIGN (0x4)
+                0x2000146c                        _ebss = .
+                0x20001470                        . = ALIGN (0x8)
+                0x20001470                        end = .
+OUTPUT(build/rtos.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000     0x1201
+ .debug_info    0x00000000      0x374 build/kernel/os.o
+ .debug_info    0x00000374      0x225 build/kernel/scheduler.o
+ .debug_info    0x00000599      0x3c3 build/kernel/task.o
+ .debug_info    0x0000095c       0xe6 build/arch/cortex_m/systick.o
+ .debug_info    0x00000a42      0x118 build/arch/cortex_m/critical.o
+ .debug_info    0x00000b5a      0x3f0 build/arch/cortex_m/uart.o
+ .debug_info    0x00000f4a      0x270 build/app/main.o
+ .debug_info    0x000011ba       0x23 build/startup.o
+ .debug_info    0x000011dd       0x24 build/arch/cortex_m/context.o
+
+.debug_abbrev   0x00000000      0xa75
+ .debug_abbrev  0x00000000      0x19d build/kernel/os.o
+ .debug_abbrev  0x0000019d      0x14e build/kernel/scheduler.o
+ .debug_abbrev  0x000002eb      0x286 build/kernel/task.o
+ .debug_abbrev  0x00000571       0xb8 build/arch/cortex_m/systick.o
+ .debug_abbrev  0x00000629       0xd0 build/arch/cortex_m/critical.o
+ .debug_abbrev  0x000006f9      0x208 build/arch/cortex_m/uart.o
+ .debug_abbrev  0x00000901      0x14e build/app/main.o
+ .debug_abbrev  0x00000a4f       0x12 build/startup.o
+ .debug_abbrev  0x00000a61       0x14 build/arch/cortex_m/context.o
+
+.debug_loclists
+                0x00000000      0x4ce
+ .debug_loclists
+                0x00000000       0x34 build/kernel/os.o
+ .debug_loclists
+                0x00000034       0xb1 build/kernel/scheduler.o
+ .debug_loclists
+                0x000000e5      0x149 build/kernel/task.o
+ .debug_loclists
+                0x0000022e       0x22 build/arch/cortex_m/critical.o
+ .debug_loclists
+                0x00000250      0x25c build/arch/cortex_m/uart.o
+ .debug_loclists
+                0x000004ac       0x22 build/app/main.o
+
+.debug_aranges  0x00000000      0x1d0
+ .debug_aranges
+                0x00000000       0x38 build/kernel/os.o
+ .debug_aranges
+                0x00000038       0x30 build/kernel/scheduler.o
+ .debug_aranges
+                0x00000068       0x48 build/kernel/task.o
+ .debug_aranges
+                0x000000b0       0x30 build/arch/cortex_m/systick.o
+ .debug_aranges
+                0x000000e0       0x40 build/arch/cortex_m/critical.o
+ .debug_aranges
+                0x00000120       0x38 build/arch/cortex_m/uart.o
+ .debug_aranges
+                0x00000158       0x30 build/app/main.o
+ .debug_aranges
+                0x00000188       0x28 build/startup.o
+ .debug_aranges
+                0x000001b0       0x20 build/arch/cortex_m/context.o
+
+.debug_rnglists
+                0x00000000      0x14f
+ .debug_rnglists
+                0x00000000       0x25 build/kernel/os.o
+ .debug_rnglists
+                0x00000025       0x37 build/kernel/scheduler.o
+ .debug_rnglists
+                0x0000005c       0x32 build/kernel/task.o
+ .debug_rnglists
+                0x0000008e       0x1f build/arch/cortex_m/systick.o
+ .debug_rnglists
+                0x000000ad       0x2b build/arch/cortex_m/critical.o
+ .debug_rnglists
+                0x000000d8       0x33 build/arch/cortex_m/uart.o
+ .debug_rnglists
+                0x0000010b       0x2b build/app/main.o
+ .debug_rnglists
+                0x00000136       0x19 build/startup.o
+
+.debug_macro    0x00000000     0x11eb
+ .debug_macro   0x00000000       0x37 build/kernel/os.o
+ .debug_macro   0x00000037      0xac0 build/kernel/os.o
+ .debug_macro   0x00000af7      0x34e build/kernel/os.o
+ .debug_macro   0x00000e45       0x34 build/kernel/os.o
+ .debug_macro   0x00000e79       0x36 build/kernel/scheduler.o
+ .debug_macro   0x00000eaf      0x190 build/kernel/scheduler.o
+ .debug_macro   0x0000103f       0x40 build/kernel/task.o
+ .debug_macro   0x0000107f       0x69 build/arch/cortex_m/systick.o
+ .debug_macro   0x000010e8       0x2a build/arch/cortex_m/critical.o
+ .debug_macro   0x00001112       0x54 build/arch/cortex_m/uart.o
+ .debug_macro   0x00001166       0x58 build/arch/cortex_m/uart.o
+ .debug_macro   0x000011be       0x2d build/app/main.o
+
+.debug_line     0x00000000      0xdb3
+ .debug_line    0x00000000      0x197 build/kernel/os.o
+ .debug_line    0x00000197      0x203 build/kernel/scheduler.o
+ .debug_line    0x0000039a      0x2d5 build/kernel/task.o
+ .debug_line    0x0000066f      0x110 build/arch/cortex_m/systick.o
+ .debug_line    0x0000077f      0x108 build/arch/cortex_m/critical.o
+ .debug_line    0x00000887      0x300 build/arch/cortex_m/uart.o
+ .debug_line    0x00000b87      0x13d build/app/main.o
+ .debug_line    0x00000cc4       0x77 build/startup.o
+ .debug_line    0x00000d3b       0x78 build/arch/cortex_m/context.o
+
+.debug_str      0x00000000     0x4253
+ .debug_str     0x00000000     0x4253 build/kernel/os.o
+                               0x3b06 (size before relaxing)
+ .debug_str     0x00004253     0x3de8 build/kernel/scheduler.o
+ .debug_str     0x00004253     0x3e4b build/kernel/task.o
+ .debug_str     0x00004253     0x3b9c build/arch/cortex_m/systick.o
+ .debug_str     0x00004253     0x39af build/arch/cortex_m/critical.o
+ .debug_str     0x00004253     0x3ca2 build/arch/cortex_m/uart.o
+ .debug_str     0x00004253     0x3a14 build/app/main.o
+ .debug_str     0x00004253       0x65 build/startup.o
+ .debug_str     0x00004253       0x73 build/arch/cortex_m/context.o
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 build/kernel/os.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026       0x27 build/kernel/scheduler.o
+ .comment       0x00000026       0x27 build/kernel/task.o
+ .comment       0x00000026       0x27 build/arch/cortex_m/systick.o
+ .comment       0x00000026       0x27 build/arch/cortex_m/critical.o
+ .comment       0x00000026       0x27 build/arch/cortex_m/uart.o
+ .comment       0x00000026       0x27 build/app/main.o
+
+.ARM.attributes
+                0x00000000       0x2b
+ .ARM.attributes
+                0x00000000       0x2d build/kernel/os.o
+ .ARM.attributes
+                0x0000002d       0x2d build/kernel/scheduler.o
+ .ARM.attributes
+                0x0000005a       0x2d build/kernel/task.o
+ .ARM.attributes
+                0x00000087       0x2d build/arch/cortex_m/systick.o
+ .ARM.attributes
+                0x000000b4       0x2d build/arch/cortex_m/critical.o
+ .ARM.attributes
+                0x000000e1       0x2d build/arch/cortex_m/uart.o
+ .ARM.attributes
+                0x0000010e       0x2d build/app/main.o
+ .ARM.attributes
+                0x0000013b       0x21 build/startup.o
+ .ARM.attributes
+                0x0000015c       0x21 build/arch/cortex_m/context.o
+
+.debug_frame    0x00000000      0x304
+ .debug_frame   0x00000000       0x70 build/kernel/os.o
+ .debug_frame   0x00000070       0x40 build/kernel/scheduler.o
+ .debug_frame   0x000000b0       0xb8 build/kernel/task.o
+ .debug_frame   0x00000168       0x48 build/arch/cortex_m/systick.o
+ .debug_frame   0x000001b0       0x60 build/arch/cortex_m/critical.o
+ .debug_frame   0x00000210       0x94 build/arch/cortex_m/uart.o
+ .debug_frame   0x000002a4       0x60 build/app/main.o
+
+.debug_line_str
+                0x00000000       0x71
+ .debug_line_str
+                0x00000000       0x71 build/startup.o
+                                 0x59 (size before relaxing)
+ .debug_line_str
+                0x00000071       0x67 build/arch/cortex_m/context.o
