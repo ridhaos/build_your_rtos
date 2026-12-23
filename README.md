@@ -123,3 +123,17 @@ Topics:
 - QEMU validation of concurrent task behavior.
 
 Source code: [`ridhaos-part5/`](ridhaos-part5/)
+
+### Bonus Article: Landing on Real Hardware: LPCXpresso55S69
+
+Porting the RTOS from QEMU to the NXP LPC55S69 Cortex-M33 development board.
+
+Topics:
+- Cortex-M3 to Cortex-M33 porting.
+- Device startup, vector table and flash/SRAM layout.
+- Board clock, SysTick and PendSV adaptation.
+- FLEXCOMM0 UART and GPIO LED heartbeat.
+- Mutex-protected UART logging.
+- Flash programming and hardware validation.
+
+Source code: [`ridhaos-bonus/`](ridhaos-bonus/)
